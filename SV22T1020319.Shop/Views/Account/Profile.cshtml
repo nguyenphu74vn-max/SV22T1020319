@@ -1,0 +1,72 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Thông tin cá nhân";
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100 profile-quick-tile">
+            <div class="card-body p-4">
+                <div class="small text-uppercase text-muted mb-2">Tài khoản khách hàng</div>
+                <h1 class="h3 mb-2">@Model.CustomerName</h1>
+                <p class="text-muted mb-4">Cập nhật hồ sơ cá nhân để thông tin giao hàng luôn chính xác ở mỗi lần đặt mua.</p>
+                <div class="d-grid gap-2">
+                    <a asp-action="ChangePassword" class="btn btn-dark">Đổi mật khẩu</a>
+                    <a asp-controller="Order" asp-action="History" class="btn btn-outline-dark">Xem lịch sử mua hàng</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="h4 mb-2">Thông tin cá nhân</h2>
+                <p class="form-hint mb-3">Các trường có dấu <span class="required-mark">*</span> là thông tin bắt buộc.</p>
+                <form asp-action="Profile" method="post">
+                    @Html.AntiForgeryToken()
+                    <input asp-for="CustomerID" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="CustomerName" class="form-label fw-semibold">@Html.DisplayNameFor(m => m.CustomerName)<span class="required-mark">*</span></label>
+                            <input asp-for="CustomerName" class="form-control" />
+                            <span asp-validation-for="CustomerName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ContactName" class="form-label fw-semibold">@Html.DisplayNameFor(m => m.ContactName)<span class="required-mark">*</span></label>
+                            <input asp-for="ContactName" class="form-control" />
+                            <span asp-validation-for="ContactName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Phone" class="form-label fw-semibold">@Html.DisplayNameFor(m => m.Phone)<span class="optional-note">(Không bắt buộc)</span></label>
+                            <input asp-for="Phone" class="form-control" placeholder="Có thể để trống" />
+                            <span asp-validation-for="Phone" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label fw-semibold">@Html.DisplayNameFor(m => m.Email)<span class="required-mark">*</span></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Province" class="form-label fw-semibold">@Html.DisplayNameFor(m => m.Province)<span class="optional-note">(Không bắt buộc)</span></label>
+                            <select asp-for="Province" asp-items="await SelectListHelper.ProvincesAsync()" class="form-select"></select>
+                            <span asp-validation-for="Province" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Address" class="form-label fw-semibold">@Html.DisplayNameFor(m => m.Address)<span class="optional-note">(Không bắt buộc)</span></label>
+                            <input asp-for="Address" class="form-control" placeholder="Có thể để trống" />
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex justify-content-end">
+                        <button type="submit" class="btn btn-dark">Lưu thay đổi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

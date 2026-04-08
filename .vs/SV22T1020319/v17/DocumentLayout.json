@@ -1,0 +1,186 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\B\\SV22T1020319\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|d:\\b\\sv22t1020319\\sv22t1020319.admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|solutionrelative:sv22t1020319.admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|d:\\b\\sv22t1020319\\sv22t1020319.admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|solutionrelative:sv22t1020319.admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|d:\\b\\sv22t1020319\\sv22t1020319.admin\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|solutionrelative:sv22t1020319.admin\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|d:\\b\\sv22t1020319\\sv22t1020319.admin\\views\\product\\editattribute.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|solutionrelative:sv22t1020319.admin\\views\\product\\editattribute.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|d:\\b\\sv22t1020319\\sv22t1020319.admin\\views\\product\\deletephoto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|solutionrelative:sv22t1020319.admin\\views\\product\\deletephoto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|d:\\b\\sv22t1020319\\sv22t1020319.admin\\views\\product\\deleteattribute.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|solutionrelative:sv22t1020319.admin\\views\\product\\deleteattribute.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|d:\\b\\sv22t1020319\\sv22t1020319.admin\\views\\product\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|solutionrelative:sv22t1020319.admin\\views\\product\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|d:\\b\\sv22t1020319\\sv22t1020319.admin\\views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|solutionrelative:sv22t1020319.admin\\views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|d:\\b\\sv22t1020319\\sv22t1020319.admin\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|solutionrelative:sv22t1020319.admin\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|d:\\b\\sv22t1020319\\sv22t1020319.admin\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6180233B-35DD-4947-ABF0-73243BC33BAB}|SV22T1020319.Admin\\SV22T1020319.Admin.csproj|solutionrelative:sv22t1020319.admin\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "SV22T1020319.Admin\\Controllers\\OrderController.cs",
+              "ToolTip": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "SV22T1020319.Admin\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAAPcAAAAAAAAAAAAhwG4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T09:28:40.731Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "SV22T1020319.Admin\\Controllers\\ProductController.cs",
+              "ToolTip": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "SV22T1020319.Admin\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAnwD8AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T03:47:57.589Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "EditAttribute.cshtml",
+              "DocumentMoniker": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Product\\EditAttribute.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020319.Admin\\Views\\Product\\EditAttribute.cshtml",
+              "ToolTip": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Product\\EditAttribute.cshtml",
+              "RelativeToolTip": "SV22T1020319.Admin\\Views\\Product\\EditAttribute.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-08T03:35:00.82Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Product\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020319.Admin\\Views\\Product\\Edit.cshtml",
+              "ToolTip": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Product\\Edit.cshtml",
+              "RelativeToolTip": "SV22T1020319.Admin\\Views\\Product\\Edit.cshtml",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-08T03:34:58.97Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DeletePhoto.cshtml",
+              "DocumentMoniker": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Product\\DeletePhoto.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020319.Admin\\Views\\Product\\DeletePhoto.cshtml",
+              "ToolTip": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Product\\DeletePhoto.cshtml",
+              "RelativeToolTip": "SV22T1020319.Admin\\Views\\Product\\DeletePhoto.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-08T03:34:58.112Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DeleteAttribute.cshtml",
+              "DocumentMoniker": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Product\\DeleteAttribute.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020319.Admin\\Views\\Product\\DeleteAttribute.cshtml",
+              "ToolTip": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Product\\DeleteAttribute.cshtml",
+              "RelativeToolTip": "SV22T1020319.Admin\\Views\\Product\\DeleteAttribute.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-08T03:34:56.394Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Product\\Delete.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020319.Admin\\Views\\Product\\Delete.cshtml",
+              "ToolTip": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Product\\Delete.cshtml",
+              "RelativeToolTip": "SV22T1020319.Admin\\Views\\Product\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-08T03:34:54.639Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ChangePassword.cshtml",
+              "DocumentMoniker": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020319.Admin\\Views\\Account\\ChangePassword.cshtml",
+              "ToolTip": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeToolTip": "SV22T1020319.Admin\\Views\\Account\\ChangePassword.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T19:49:50.854Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020319.Admin\\Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "SV22T1020319.Admin\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAC4AAABgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T19:35:16.542Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "SV22T1020319.Admin\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\B\\SV22T1020319\\SV22T1020319.Admin\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "SV22T1020319.Admin\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAnwHsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T19:34:19.871Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

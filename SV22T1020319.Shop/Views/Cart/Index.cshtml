@@ -1,0 +1,109 @@
+@model List<OrderDetailViewInfo>
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    decimal total = Model.Sum(m => m.TotalPrice);
+}
+
+<section class="cart-band py-4 mb-4">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <div class="cart-band__eyebrow small text-uppercase mb-2">Giỏ hàng</div>
+                <h1 class="cart-band__title h2 mb-1">Kiểm tra sản phẩm trước khi đặt mua</h1>
+                <p class="text-muted mb-0">Bạn có thể cập nhật số lượng, xóa từng mặt hàng hoặc xóa toàn bộ giỏ hàng.</p>
+            </div>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-dark">Tiếp tục mua sắm</a>
+        </div>
+    </div>
+</section>
+
+@if (!Model.Any())
+{
+    <div class="empty-state text-center">
+        <div class="empty-state-icon">🛒</div>
+        <h2 class="h5">Giỏ hàng của bạn đang trống</h2>
+        <p class="text-muted mb-3">Hãy thêm một vài mặt hàng vào giỏ để bắt đầu đặt mua.</p>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-dark">Xem sản phẩm</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mặt hàng</th>
+                                <th class="text-end">Đơn giá</th>
+                                <th style="width:200px">Số lượng</th>
+                                <th class="text-end">Thành tiền</th>
+                                <th style="width:120px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="~/images/products/@(string.IsNullOrWhiteSpace(item.Photo) ? "nophoto.png" : item.Photo)" width="72" height="72" class="rounded-3 border" style="object-fit:cover;" alt="@item.ProductName" />
+                                            <div>
+                                                <div class="fw-semibold">@item.ProductName</div>
+                                                <div class="text-muted small">@item.Unit</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-end">@item.SalePrice.ToString("N0") đ</td>
+                                    <td>
+                                        <form asp-action="Update" method="post" class="d-flex gap-2 align-items-center">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="productId" value="@item.ProductID" />
+                                            <input type="number" name="quantity" value="@item.Quantity" min="0" class="form-control" />
+                                            <button type="submit" class="btn btn-outline-dark btn-sm">Cập nhật</button>
+                                        </form>
+                                    </td>
+                                    <td class="text-end fw-semibold">@item.TotalPrice.ToString("N0") đ</td>
+                                    <td class="text-end">
+                                        <form asp-action="Remove" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="productId" value="@item.ProductID" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">Xóa</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="checkout-card checkout-summary-sticky">
+                <h2 class="h5 mb-3">Tóm tắt đơn hàng</h2>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Số mặt hàng</span>
+                    <strong>@Model.Sum(m => m.Quantity)</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Tạm tính</span>
+                    <strong>@total.ToString("N0") đ</strong>
+                </div>
+                <div class="border-top pt-3 d-flex justify-content-between align-items-center mb-4">
+                    <span class="fw-semibold">Tổng cộng</span>
+                    <span class="fs-4 fw-bold text-dark">@total.ToString("N0") đ</span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <a asp-controller="Order" asp-action="Checkout" class="btn btn-dark">Tiến hành đặt mua</a>
+                    <form asp-action="Clear" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-danger w-100">Xóa toàn bộ giỏ hàng</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}

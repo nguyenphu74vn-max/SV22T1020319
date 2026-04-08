@@ -1,0 +1,140 @@
+﻿@model PagedResult<Product>
+@{
+    ViewData["Title"] = "Danh mục mặt hàng";
+    var input = new ProductSearchInput
+    {
+        Page = Model.Page,
+        PageSize = Model.PageSize,
+        SearchValue = Context.Request.Query["SearchValue"].ToString(),
+        CategoryID = int.TryParse(Context.Request.Query["CategoryID"], out int c) ? c : 0,
+        SupplierID = 0,
+        MinPrice = decimal.TryParse(Context.Request.Query["MinPrice"], out decimal min) ? min : 0,
+        MaxPrice = decimal.TryParse(Context.Request.Query["MaxPrice"], out decimal max) ? max : 0
+    };
+}
+
+<div class="catalog-page">
+    <section class="catalog-hero mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <div class="text-uppercase small text-muted mb-2">Danh mục cửa hàng</div>
+                <h1 class="catalog-hero__title h2 mb-2">Khám phá sản phẩm phù hợp</h1>
+                <p class="text-muted mb-0">Tìm kiếm theo tên hàng, loại hàng hoặc khoảng giá để xem đúng sản phẩm bạn cần.</p>
+            </div>
+            <div class="text-muted small">@Model.RowCount sản phẩm phù hợp</div>
+        </div>
+    </section>
+
+    <div class="card border-0 shadow-sm catalog-toolbar mb-4">
+        <div class="card-body p-3 p-lg-4">
+            <form method="get" asp-action="Index">
+                <input type="hidden" name="Page" value="1" />
+                <input type="hidden" name="PageSize" value="@Model.PageSize" />
+                <div class="row g-3">
+                    <div class="col-lg-4">
+                        <label class="form-label">Tên mặt hàng</label>
+                        <input name="SearchValue" value="@input.SearchValue" class="form-control" placeholder="Nhập tên hàng..." />
+                    </div>
+                    <div class="col-lg-3">
+                        <label class="form-label">Loại hàng</label>
+                        <select name="CategoryID" class="form-select" asp-items="await SelectListHelper.Categories()"></select>
+                    </div>
+                    <div class="col-sm-6 col-lg-2">
+                        <label class="form-label">Giá từ</label>
+                        <input name="MinPrice" value="@(input.MinPrice == 0 ? string.Empty : input.MinPrice)" class="form-control" type="number" min="0" />
+                    </div>
+                    <div class="col-sm-6 col-lg-2">
+                        <label class="form-label">Giá đến</label>
+                        <input name="MaxPrice" value="@(input.MaxPrice == 0 ? string.Empty : input.MaxPrice)" class="form-control" type="number" min="0" />
+                    </div>
+                    <div class="col-lg-1 d-grid align-items-end">
+                        <label class="form-label d-none d-lg-block">&nbsp;</label>
+                        <button class="btn btn-dark">Lọc</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (!Model.DataItems.Any())
+    {
+        <div class="catalog-empty empty-state text-center">
+            <div class="empty-state-icon">⌕</div>
+            <h2 class="h5">Không tìm thấy mặt hàng phù hợp</h2>
+            <p class="text-muted mb-3">Hãy thử thay đổi từ khóa, danh mục hoặc khoảng giá.</p>
+            <a asp-action="Index" class="btn btn-outline-dark">Xóa bộ lọc</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4 catalog-grid">
+            @foreach (var item in Model.DataItems)
+            {
+                var description = item.ProductDescription ?? string.Empty;
+                <div class="col-md-6 col-lg-4 reveal-up">
+                    <div class="card h-100 border-0 shadow-sm product-card">
+                        <div class="card-img-wrap">
+                            <img src="~/images/products/@(string.IsNullOrWhiteSpace(item.Photo) ? "nophoto.png" : item.Photo)" alt="@item.ProductName" />
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h2 class="product-name">@item.ProductName</h2>
+                            <div class="text-muted small mb-2">@item.Unit</div>
+                            <div class="product-price mb-3">@item.Price.ToString("N0") đ</div>
+                            <p class="text-muted small flex-grow-1">@(description.Length > 100 ? description.Substring(0, 100) + "..." : description)</p>
+                            <div class="d-flex gap-2 mt-3">
+                                <a asp-action="Detail" asp-route-id="@item.ProductID" class="btn btn-outline-dark flex-fill">Xem chi tiết</a>
+                                <form asp-controller="Cart" asp-action="Add" method="post" class="flex-fill">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productId" value="@item.ProductID" />
+                                    <input type="hidden" name="quantity" value="1" />
+                                    <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                    <button type="submit" class="btn btn-dark btn-add-cart w-100">Thêm giỏ</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (Model.PageCount > 1)
+    {
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                @foreach (var p in Model.GetDisplayPages())
+                {
+                    if (p.IsEllipsis)
+                    {
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    }
+                    else if (p.IsCurrent)
+                    {
+                        <li class="page-item active"><span class="page-link">@p.Page</span></li>
+                    }
+                    else
+                    {
+                        <li class="page-item">
+                            <a class="page-link" asp-action="Index"
+                               asp-route-Page="@p.Page"
+                               asp-route-PageSize="@Model.PageSize"
+                               asp-route-SearchValue="@input.SearchValue"
+                               asp-route-CategoryID="@input.CategoryID"
+                               asp-route-MinPrice="@(input.MinPrice == 0 ? null : input.MinPrice)"
+                               asp-route-MaxPrice="@(input.MaxPrice == 0 ? null : input.MaxPrice)">@p.Page</a>
+                        </li>
+                    }
+                }
+            </ul>
+        </nav>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const categorySelect = document.querySelector('select[name="CategoryID"]');
+            if (categorySelect) categorySelect.value = '@input.CategoryID';
+        });
+    </script>
+}

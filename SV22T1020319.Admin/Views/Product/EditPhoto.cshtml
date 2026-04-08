@@ -1,0 +1,117 @@
+﻿@using SV22T1020319.Models.Catalog
+@using SV22T1020319.Admin
+@using SV22T1020319.Admin.Models
+@model ProductPhoto
+
+@{
+    var product = ViewBag.Product as Product;
+}
+@section PageToolBar {
+    <button type="submit" form="formEdit" class="btn btn-primary">
+        <i class="bi bi-save"></i>
+        Lưu ảnh
+    </button>
+
+    @if (product != null)
+    {
+        <a href="~/Product/Edit/@product.ProductID#photos" class="btn btn-secondary ms-1">
+            <i class="bi bi-arrow-left"></i>
+            Quay lại
+        </a>
+    }
+    else
+    {
+        <a href="~/Product" class="btn btn-secondary ms-1">
+            <i class="bi bi-arrow-left"></i>
+            Quay lại
+        </a>
+    }
+}
+
+<div class="row justify-content-center">
+    <div class="col-12">
+
+        @if (product != null)
+        {
+            <div class="alert alert-info py-2 mb-3">
+                <i class="bi bi-box-seam me-2"></i>
+                Mặt hàng: <strong>@product.ProductName</strong>
+            </div>
+        }
+
+        <div class="card card-outline card-info">
+            <div class="card-header">
+                <h5 class="mb-0">@ViewBag.Title</h5>
+            </div>
+
+            <div class="card-body">
+                @Html.ValidationMessage("Error", new { @class = "text-danger" })
+
+                <form id="formEdit" method="post" action="~/Product/SavePhoto" enctype="multipart/form-data">
+                    <input type="hidden" asp-for="PhotoID" />
+                    <input type="hidden" asp-for="ProductID" />
+                    <input type="hidden" asp-for="Photo" />
+
+                    <div class="row mb-3 align-items-center">
+                        <label class="col-sm-3 fw-semibold col-form-label">
+                            Chọn ảnh <span class="text-danger">*</span>
+                        </label>
+                        <div class="col-sm-9">
+                            <input type="file"
+                                   name="uploadPhoto"
+                                   class="form-control"
+                                   accept="image/*"
+                                   onchange="previewImage(this, 'imgPreviewPhoto')" />
+                            <span asp-validation-for="Photo" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 fw-semibold col-form-label">Xem trước</label>
+                        <div class="col-sm-9">
+                            <img id="imgPreviewPhoto"
+                                 src="~/images/products/@(string.IsNullOrEmpty(Model.Photo) ? "nophoto.png" : Model.Photo)"
+                                 class="img-thumbnail"
+                                 style="max-height:200px;" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 fw-semibold col-form-label">Mô tả</label>
+                        <div class="col-sm-9">
+                            <input type="text"
+                                   asp-for="Description"
+                                   class="form-control"
+                                   placeholder="Nhập mô tả ảnh" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 fw-semibold col-form-label">Thứ tự hiển thị</label>
+                        <div class="col-sm-3">
+                            <input type="number"
+                                   asp-for="DisplayOrder"
+                                   class="form-control"
+                                   min="1" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <label class="col-sm-3 fw-semibold col-form-label">Trạng thái</label>
+                        <div class="col-sm-9">
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input"
+                                       asp-for="IsHidden"
+                                       type="checkbox"
+                                       id="IsHidden" />
+                                <label class="form-check-label" for="IsHidden">
+                                    Ẩn ảnh (không hiển thị với khách hàng)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

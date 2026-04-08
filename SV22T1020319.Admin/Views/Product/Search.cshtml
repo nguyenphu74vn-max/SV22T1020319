@@ -1,0 +1,101 @@
+﻿@using SV22T1020319.Models.Catalog
+@using SV22T1020319.Admin
+@using SV22T1020319.Admin.Models
+@model PagedResult<Product>
+@{
+    Layout = null;
+}
+<div class="mb-2 text-muted">
+    Danh sách có <strong>@Model.RowCount</strong> mặt hàng
+</div>
+
+<div class="card">
+    <div class="card-body p-1">
+        <table class="table table-bordered table-hover mb-0">
+            <thead class="table-secondary">
+                <tr>
+                    <th style="width:80px" class="text-center">Ảnh</th>
+                    <th>Tên mặt hàng</th>
+                    <th>Loại hàng</th>
+                    <th>Nhà cung cấp</th>
+                    <th style="width:100px" class="text-end">Đơn vị</th>
+                    <th style="width:120px" class="text-end">Giá</th>
+                    <th style="width:100px" class="text-center">Trạng thái</th>
+                    <th style="width:100px" class="text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.DataItems.Any())
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-3">
+                            <i class="bi bi-inbox me-2"></i>Không có mặt hàng nào
+                        </td>
+                    </tr>
+                }
+                @foreach (var item in Model.DataItems)
+                {
+                    <tr>
+                        <td class="text-center">
+                            <img src="~/images/products/@(item.Photo ?? "nophoto.png")"
+                                 class="img-thumbnail"
+                                 style="max-height:50px; max-width:60px;" />
+                        </td>
+                        <td>@item.ProductName</td>
+                        <td>@item.CategoryID</td>
+                        <td>@item.SupplierID</td>
+                        <td class="text-end">@item.Unit</td>
+                        <td class="text-end">@item.Price.ToString("N0") đ</td>
+                        <td class="text-center">
+                            @if (item.IsSelling)
+                            {
+                                <span class="badge bg-success">Đang bán</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Ngừng bán</span>
+                            }
+                        </td>
+                        <td class="text-center text-nowrap">
+                            <a href="~/Product/Edit/@item.ProductID" class="btn btn-sm btn-primary">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="~/Product/Delete/@item.ProductID" class="btn btn-sm btn-danger ms-1">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card-footer">
+        <ul class="pagination justify-content-center mb-0">
+            @foreach (var p in Model.GetDisplayPages())
+            {
+                if (p.IsCurrent)
+                {
+                    <li class="page-item active">
+                        <a class="page-link" href="#">@p.Page</a>
+                    </li>
+                }
+                else if (p.IsEllipsis)
+                {
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#">...</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="javascript:;"
+                           onclick="paginationSearch(event, document.getElementById('formSearch'), @p.Page)">
+                            @p.Page
+                        </a>
+                    </li>
+                }
+            }
+        </ul>
+    </div>
+</div>

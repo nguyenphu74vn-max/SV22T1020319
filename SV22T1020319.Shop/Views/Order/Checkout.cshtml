@@ -1,0 +1,62 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Đặt mua hàng";
+    decimal total = Model.Items.Sum(m => m.TotalPrice);
+}
+
+<section class="checkout-hero mb-4">
+    <div>
+        <div class="small text-uppercase text-muted mb-2">Xác nhận đơn hàng</div>
+        <h1 class="h2 mb-1">Đặt mua hàng</h1>
+        <p class="text-muted mb-0">Kiểm tra địa chỉ giao hàng và tóm tắt đơn hàng trước khi hoàn tất.</p>
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="checkout-card">
+            <h2 class="h5 mb-2">Thông tin giao hàng</h2>
+            <p class="form-hint mb-3">Các trường có dấu <span class="required-mark">*</span> là thông tin bắt buộc.</p>
+            <form asp-action="Checkout" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="DeliveryProvince" class="form-label fw-semibold">@Html.DisplayNameFor(m => m.DeliveryProvince)<span class="required-mark">*</span></label>
+                    <select asp-for="DeliveryProvince" asp-items="await SelectListHelper.ProvincesAsync()" class="form-select"></select>
+                    <span asp-validation-for="DeliveryProvince" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="DeliveryAddress" class="form-label fw-semibold">@Html.DisplayNameFor(m => m.DeliveryAddress)<span class="required-mark">*</span></label>
+                    <textarea asp-for="DeliveryAddress" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="DeliveryAddress" class="text-danger"></span>
+                </div>
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+                    <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-dark">Quay lại giỏ hàng</a>
+                    <button type="submit" class="btn btn-dark">Xác nhận đặt hàng</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="checkout-card checkout-summary-sticky">
+            <h2 class="h5 mb-3">Tóm tắt đơn hàng</h2>
+            <ul class="list-group list-group-flush mb-3">
+                @foreach (var item in Model.Items)
+                {
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span>@item.ProductName x @item.Quantity</span>
+                        <span>@item.TotalPrice.ToString("N0") đ</span>
+                    </li>
+                }
+            </ul>
+            <div class="d-flex justify-content-between fw-bold fs-5">
+                <span>Tổng cộng</span>
+                <span class="text-dark">@total.ToString("N0") đ</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

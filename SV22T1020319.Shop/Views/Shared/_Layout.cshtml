@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @(string.IsNullOrWhiteSpace(ApplicationContext.AppName) ? "Shop" : ApplicationContext.AppName)</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SV22T1020319.Shop.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header id="siteHeader" class="site-header shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    @(string.IsNullOrWhiteSpace(ApplicationContext.AppName) ? "LiteCommerce Shop" : ApplicationContext.AppName)
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Product" asp-action="Index">Sản phẩm</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Cart" asp-action="Index">Giỏ hàng <span class="badge text-bg-light text-primary">@ShoppingCartService.GetShoppingCart().Count</span></a></li>
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Order" asp-action="History">Đơn hàng của tôi</a></li>
+                        }
+                    </ul>
+
+                    <form asp-controller="Product" asp-action="Index" method="get" class="d-flex me-lg-3 mb-3 mb-lg-0 layout-search-form">
+                        <input type="text" name="SearchValue" value="@(Context.Request.Query["SearchValue"])" class="form-control" placeholder="Tìm sản phẩm..." />
+                        <button type="submit" class="btn btn-light ms-2">Tìm</button>
+                    </form>
+
+                    <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            var userData = User.GetUserData();
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    @(userData?.DisplayName ?? userData?.UserName ?? "Khách hàng")
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Thông tin cá nhân</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="ChangePassword">Đổi mật khẩu</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Order" asp-action="History">Lịch sử mua hàng</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout">Đăng xuất</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="btn btn-outline-light btn-sm" asp-controller="Account" asp-action="Login">Đăng nhập</a></li>
+                            <li class="nav-item"><a class="btn btn-light btn-sm" asp-controller="Account" asp-action="Register">Đăng ký</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="site-main">
+        <div class="container py-4">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+            }
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="site-footer mt-5">
+        <div class="container py-4">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <h6 class="mb-2">@(string.IsNullOrWhiteSpace(ApplicationContext.AppName) ? "LiteCommerce Shop" : ApplicationContext.AppName)</h6>
+                    <p class="mb-0 text-muted">Website mua sắm dành cho khách hàng: xem sản phẩm, quản lý giỏ hàng, đặt mua và theo dõi đơn hàng.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="footer-links d-flex flex-wrap gap-3 justify-content-md-end">
+                        <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+                        <a asp-controller="Product" asp-action="Index">Sản phẩm</a>
+                        <a asp-controller="Cart" asp-action="Index">Giỏ hàng</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3" />
+            <div class="small text-muted">&copy; 2026 - @(string.IsNullOrWhiteSpace(ApplicationContext.AppName) ? "LiteCommerce Shop" : ApplicationContext.AppName)</div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

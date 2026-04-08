@@ -1,0 +1,40 @@
+@model int
+@{
+    Layout = null;
+}
+<form action="~/Order/Shipping/@Model" method="post">
+    <div class="modal-header text-bg-info">
+        <strong class="modal-title">
+            Chọn người giao hàng
+        </strong>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-12">
+                <label class="form-label">Người giao hàng</label>
+                <select class="form-select" name="shipperID" id="shipperID">
+                    <option value="0">-- Chọn người giao hàng ---</option>
+                    @{
+                        var input = new SV22T1020319.Models.Common.PaginationSearchInput { Page = 1, PageSize = 0, SearchValue = "" };
+                        var shippers = await PartnerDataService.ListShippersAsync(input);
+                    }
+                    @foreach (var item in shippers.DataItems)
+                    {
+                        <option value="@item.ShipperID">@item.ShipperName</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-bicycle"></i> Giao hàng
+        </button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Đóng
+        </button>
+    </div>
+</form>

@@ -1,0 +1,62 @@
+@model SV22T1020319.Models.Sales.OrderViewInfo
+@{
+    ViewBag.Title = "Xóa đơn hàng";
+}
+
+@section PageToolBar {
+    <button type="submit" form="formDelete" class="btn btn-danger">
+        <i class="bi bi-trash me-1"></i>
+        Xóa
+    </button>
+    <a href="~/Order/Detail/@Model.OrderID" class="btn btn-secondary ms-1">
+        <i class="bi bi-arrow-left"></i>
+        Quay lại
+    </a>
+}
+
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="card card-danger card-outline">
+            <div class="card-header">
+                <h5 class="card-title mb-0 text-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Xác nhận xóa đơn hàng
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <form id="formDelete" method="post" action="~/Order/Delete/@Model.OrderID">
+                    <div class="alert alert-warning d-flex align-items-center">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Bạn có chắc chắn muốn xóa đơn hàng này không? Việc xóa dữ liệu là không thể phục hồi!
+                    </div>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Mã đơn hàng</dt>
+                        <dd class="col-sm-8">@Model.OrderID</dd>
+
+                        <dt class="col-sm-4">Ngày lập đơn</dt>
+                        <dd class="col-sm-8">@Model.OrderTime.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                        <dt class="col-sm-4">Nhân viên phụ trách</dt>
+                        <dd class="col-sm-8">@Model.EmployeeName</dd>
+
+                        <dt class="col-sm-4">Tên khách hàng</dt>
+                        <dd class="col-sm-8">@Model.CustomerName</dd>
+
+                        <dt class="col-sm-4">Tỉnh / Thành gia hàng</dt>
+                        <dd class="col-sm-8">@Model.DeliveryProvince</dd>
+
+                        <dt class="col-sm-4">Địa chỉ giao hàng</dt>
+                        <dd class="col-sm-8">@Model.DeliveryAddress</dd>
+
+                        <dt class="col-sm-4">Trạng thái</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-secondary">@Model.Status</span>
+                        </dd>
+                    </dl>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

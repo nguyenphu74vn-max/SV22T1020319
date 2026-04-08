@@ -1,0 +1,83 @@
+@model ProductDetailsViewModel
+@{
+    ViewData["Title"] = Model.Product.ProductName;
+    var mainPhoto = string.IsNullOrWhiteSpace(Model.Product.Photo) ? "nophoto.png" : Model.Product.Photo;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a asp-action="Index">Sản phẩm</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Product.ProductName</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm overflow-hidden">
+            <img src="~/images/products/@mainPhoto" class="w-100" style="height:460px; object-fit:cover;" alt="@Model.Product.ProductName" />
+        </div>
+
+        @if (Model.Photos.Any())
+        {
+            <div class="row g-3 mt-1">
+                @foreach (var photo in Model.Photos.Take(6))
+                {
+                    <div class="col-4 col-sm-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <img src="~/images/products/@photo.Photo" class="w-100 rounded-3" style="height:110px; object-fit:cover;" alt="@photo.Description" />
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4 p-xl-5 d-flex flex-column">
+                <div class="text-uppercase small text-muted mb-2">Chi tiết mặt hàng</div>
+                <h1 class="mb-2">@Model.Product.ProductName</h1>
+                <div class="text-muted mb-2">Đơn vị tính: @Model.Product.Unit</div>
+                <div class="detail-price--hero mb-3">@Model.Product.Price.ToString("N0") đ</div>
+                <p class="text-muted mb-4">@(string.IsNullOrWhiteSpace(Model.Product.ProductDescription) ? "Sản phẩm hiện chưa có mô tả chi tiết." : Model.Product.ProductDescription)</p>
+
+                <form asp-controller="Cart" asp-action="Add" method="post" class="row g-3 align-items-end mb-4">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productId" value="@Model.Product.ProductID" />
+                    <input type="hidden" name="returnUrl" value="@(Context.Request.Path)" />
+                    <div class="col-sm-4">
+                        <label class="form-label">Số lượng</label>
+                        <input type="number" name="quantity" class="form-control" min="1" value="1" />
+                    </div>
+                    <div class="col-sm-8 d-grid d-sm-flex gap-2">
+                        <button type="submit" class="btn btn-dark">Thêm vào giỏ hàng</button>
+                        <a asp-action="Index" class="btn btn-outline-dark">Quay lại danh mục</a>
+                    </div>
+                </form>
+
+                @if (Model.Attributes.Any())
+                {
+                    <div class="table-responsive mt-auto">
+                        <table class="table table-bordered align-middle mb-0 bg-white">
+                            <thead class="table-light">
+                                <tr>
+                                    <th colspan="2">Thuộc tính sản phẩm</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var attr in Model.Attributes)
+                                {
+                                    <tr>
+                                        <th style="width:35%">@attr.AttributeName</th>
+                                        <td>@attr.AttributeValue</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
